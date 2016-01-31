@@ -10,9 +10,9 @@ So the structure of current app, just an primary thought, should keep thinking o
 
 ## Migration
 
-The idea of migration, is to migrate the data easily, or seed, to generate data in the system, it's like a SQL installer. The idea appeared in ROR first, and the is to have many different version of the database schema, and then by using the command line to migrate the database from one to another. It's more like, installer, and upgrade as well. For example, if the application have the version 1.0.0, and then at the version 2, it required to add more table, or change some column, then the migration will do this job by code.
+The idea of migration, is to migrate the data easily, or seed, to generate data in the system, it's like a SQL installer. The idea appeared in ROR, if the application have the version 1.0.0, and then at the version 2, it required to add more table, or change some column, then the migration will do this job by code with command.
 
-So the question is about the, from version 1 to version 2, in Play, to ... 
+I didn't see play support this, or maybe Slick/Evolution can do same thing, didn't read it yet.
 
 > http://edgeguides.rubyonrails.org/active_record_migrations.html
 

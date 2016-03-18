@@ -45,40 +45,8 @@ Its all about the relationship between MVC, and ```share```...
 
 If there is a graph, it will be more like what facebook said in its Flux documentation, the relationship quite complex, so eventually we will never know who (A) is providing service for whom (B), and when (B) is out, what about (A)? When (A) is out, what happen to (B)? 
 
-## Share Reference
+## Should use HTTP service
 
-One solution to maintain the shared module and else module relationship, can be learned from GC.
+即便是小的应用，也应该用HTTP service来设计，Play 更适合于写Web 前端的部分，而数据的管理应该交给基于Akka的框架，例如Spary，这样有一个好处，就是简化了设计，简化了写代码和维护的成本，试想100多个类堆叠在一起是什么感觉，不如放到不同的独立的service里面来处理更好。
 
-GC used reference count to know which variable is used by who, and when the count == zero, it's knowing that this variable wasn't used anymore.
-
-The shared module had the same characteristic, if there is a way to remember the reference count, then we will not have the same problem to maintain the shared module.
-
-To do this, I think, by using annotation is required, even though I still don't know how yet.
-
-```
-@reference[module=B, function=C]
-def A () {
-   B.C..
-} 
-
-@reference[module=B, function=C]
-def B () {
-
-  B.C..
-}
-
-//@reference count = 2
-module B {
-
-def C () {}
-
-}
-```
-
-- Load/Unload
-
-There could be another Loader to manage the module/service/whatever, then if the service is required, it will be loaded to the system, and if it's not required, then we can just unload it. Also
-
-- Check the reference, maintain it
-
-The best for maintenance, is that we can check the reference of the module, so we know, where we used it, and how we used it, also if we found that the reference count = 0, we can just remove it, it means, that module wasn't necessary for elsewhere. 
+即便是小规模的应用，这样做也是有好处的，不是Performance的问题，是为了减轻程序员的工作负担。
